@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block title %}Services - My Portfolio{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1>Services</h1>
+        <p class="breadcrumb">Home > Services</p>
+    </div>
+</div>
+
+<section class="services-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Services — Kandhukuri Sushmitha</h2>
+            <p class="section-subtitle">Web Development, Machine Learning & Data Science, Data Analysis, and Technical Consulting</p>
+        </div>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">💻</div>
+                <h3>Web Development</h3>
+                <p>Responsive front-end development with HTML/CSS and Python-based backends using Flask. Focus on clean, accessible UI and maintainable code.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🧠</div>
+                <h3>Machine Learning & Data Science</h3>
+                <p>Data preprocessing, feature engineering, model development and evaluation — including projects like Medical Cost Prediction using scikit-learn.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📊</div>
+                <h3>Data Analysis & Visualization</h3>
+                <p>Analysis and visualization of datasets to extract insights and build dashboards for decision-making.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📋</div>
+                <h3>Technical Consulting & Training</h3>
+                <p>Code reviews, mentoring, and guidance on project best practices and technology choices.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="detailed-services">
+    <div class="container">
+        <div class="service-detail-item">
+            <div class="service-detail-grid">
+                <div class="service-detail-text">
+                    <h2>Web Development</h2>
+                    <p>I create responsive, high-performance web applications using modern technologies. 
+                    From concept to deployment, I handle every aspect of web development.</p>
+                    
+                    <h4>What's Included:</h4>
+                    <ul class="service-list">
+                        <li>Custom web application development</li>
+                        <li>Responsive design implementation</li>
+                        <li>Performance optimization</li>
+                        <li>SEO optimization</li>
+                        <li>Security hardening</li>
+                    </ul>
+                </div>
+                <div class="service-detail-image">
+                    <div class="placeholder-service">💻</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="service-detail-item">
+            <div class="service-detail-grid">
+                <div class="service-detail-image">
+                    <div class="placeholder-service">⚙️</div>
+                </div>
+                <div class="service-detail-text">
+                    <h2>API Development</h2>
+                    <p>Build robust and scalable APIs that power your applications and integrate 
+                    with third-party services seamlessly.</p>
+                    
+                    <h4>What's Included:</h4>
+                    <ul class="service-list">
+                        <li>RESTful API design and development</li>
+                        <li>GraphQL API implementation</li>
+                        <li>API documentation</li>
+                        <li>Authentication & Authorization</li>
+                        <li>Rate limiting & Caching</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="service-detail-item">
+            <div class="service-detail-grid">
+                <div class="service-detail-text">
+                    <h2>Database Design & Optimization</h2>
+                    <p>Expert database architecture design and optimization for maximum performance 
+                    and reliability of your applications.</p>
+                    
+                    <h4>What's Included:</h4>
+                    <ul class="service-list">
+                        <li>Database schema design</li>
+                        <li>Query optimization</li>
+                        <li>Index optimization</li>
+                        <li>Data migration</li>
+                        <li>Backup & Recovery strategies</li>
+                    </ul>
+                </div>
+                <div class="service-detail-image">
+                    <div class="placeholder-service">🗄️</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="service-detail-item">
+            <div class="service-detail-grid">
+                <div class="service-detail-image">
+                    <div class="placeholder-service">📋</div>
+                </div>
+                <div class="service-detail-text">
+                    <h2>Technical Consulting</h2>
+                    <p>Get expert advice on architecture, technology selection, and best practices 
+                    to improve your development process.</p>
+                    
+                    <h4>What's Included:</h4>
+                    <ul class="service-list">
+                        <li>Architecture review</li>
+                        <li>Technology recommendations</li>
+                        <li>Code review & feedback</li>
+                        <li>Performance analysis</li>
+                        <li>Team training & mentoring</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="pricing-section">
+    <div class="container">
+        <h2 class="section-title">Pricing & Availability</h2>
+        <p>Custom quotes available on request — please <a href="{{ url_for('contact') }}">contact me</a> with project details for a tailored estimate.</p>
+    </div>
+</section> 
+
+<section class="cta-section">
+    <div class="container">
+        <h2>Ready to Get Started?</h2>
+        <p>Let's discuss your project requirements and create something amazing together.</p>
+        <a href="{{ url_for('contact') }}" class="btn btn-primary btn-large">Get In Touch</a>
+    </div>
+</section>
+
+{% endblock %}

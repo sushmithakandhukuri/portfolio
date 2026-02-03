@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block title %}Portfolio - My Portfolio{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1>My Portfolio</h1>
+        <p class="breadcrumb">Home > Portfolio</p>
+    </div>
+</div>
+
+<section class="resume-section">
+    <div class="container">
+        <div class="resume-header">
+            <h2>Kandhukuri Sushmitha</h2>
+            <p>Email: <a href="mailto:sushmithakandhukuri324@gmail.com">sushmithakandhukuri324@gmail.com</a> | Clg Id: 22C61A0519</p>
+            <p>Phone: <a href="tel:+919381253307">+91 9381253307</a> | Sathupally, Telangana, India</p>
+            <p>
+                <a href="https://github.com/sushmithakandhukuri" target="_blank">GitHub</a> |
+                <a href="https://www.linkedin.com/in/sushmithakandhukuri2b2bb" target="_blank">LinkedIn</a>
+            </p>
+            <div class="download-cv" style="margin-top:10px;">
+                <a href="{{ url_for('resume') }}" class="btn btn-secondary">Resume / CV</a>
+            </div>
+        </div>
+        <div class="resume-summary">
+            <h3>Professional Summary</h3>
+            <p>A highly motivated and adaptable recent B.Tech graduate in Information Technology with a strong foundation in software development principles and programming. Possesses a proven ability to solve complex problems and collaborate effectively in team-based environments. Eager to leverage a combination of technical expertise and a passion for continuous learning to contribute to the success of a dynamic organization.</p>
+        </div>
+        <div class="resume-education">
+            <h3>Education</h3>
+            <ul>
+                <li><strong>B.Tech - Information Technology</strong>, Mother Teresa Institute of Technology, CGPA: 8.05 (2026 - Present)</li>
+                <li><strong>Intermediate (MPC)</strong>, Sri Vani Junior College, Percentage: 52.0% (May 2022)</li>
+                <li><strong>10th Class (SSC)</strong>, ZPHS Sadhasibunipallem, CGPA: 9.8 (May 2020)</li>
+            </ul>
+        </div>
+        <div class="resume-skills">
+            <h3>Technical Skills</h3>
+            <ul>
+                <li>Programming Languages: Java (Basics), C (Basics), Python</li>
+                <li>Web Technologies: HTML, CSS</li>
+            </ul>
+        </div>
+        <div class="resume-projects">
+            <h3>Academic Projects</h3>
+            <ul>
+                <li><strong>Medical Cost Prediction</strong>: Developed a Medical Cost Prediction system using machine learning techniques to estimate healthcare expenses based on patient attributes such as age, BMI, medical history, and lifestyle factors. Implemented data preprocessing, feature selection, and predictive models to improve accuracy and provide reliable cost estimates for patients and healthcare providers. This project predicts medical costs in advance based on a person’s health condition, helping them plan expenses for medicines and treatments.</li>
+            </ul>
+        </div>
+        <div class="resume-certifications">
+            <h3>Certifications</h3>
+            <ul>
+                <li>Completed CISCO Essentials course from C++ institute Authorized Program</li>
+                <li>Completed Introduction to Artificial Intelligence course</li>
+                <li>Certificate of participation Java Programming Fundamentals in Infosys Essentials course from springboard</li>
+                <li>Participated in a 3-day Value Added Course on Data Science-ML-AI by Brain O vision Solutions India Pvt,Ltd.</li>
+                <li>Certification of Participation AI Data scientist conducted by the APPC</li>
+            </ul>
+        </div>
+        <div class="resume-interests">
+            <h3>Interests</h3>
+            <ul>
+                <li>Listening to Music</li>
+                <li>Reading Books</li>
+                <li>Playing Badminton</li>
+                <li>Watching Series</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="portfolio-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>All Projects</h2>
+            <p class="section-subtitle">Here's a collection of my recent work</p>
+        </div>
+        
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterProjects('all')">All</button>
+            <button class="filter-btn" onclick="filterProjects('python')">Python</button>
+            <button class="filter-btn" onclick="filterProjects('javascript')">JavaScript</button>
+            <button class="filter-btn" onclick="filterProjects('database')">Database</button>
+        </div>
+        
+        <div class="projects-grid-full">
+            {% for project in projects %}
+            <div class="project-card-large" data-category="python">
+                <div class="project-header">
+                    <div class="project-image-large">
+                        <div class="placeholder-image-large">{{ project.title[0] }}</div>
+                    </div>
+                    <div class="project-overlay">
+                        <a href="{{ url_for('project_detail', project_id=project.id) }}" class="btn btn-small">View Project</a>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3>{{ project.title }}</h3>
+                    <p>{{ project.description }}</p>
+                    <div class="project-tech">
+                        {% for tech in project.technologies %}
+                        <span class="tech-badge">{{ tech }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Projects Completed</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">30+</div>
+                <div class="stat-label">Happy Clients</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">5+</div>
+                <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">20+</div>
+                <div class="stat-label">Technologies</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function filterProjects(category) {
+    const buttons = document.querySelectorAll('.filter-btn');
+    const projects = document.querySelectorAll('.project-card-large');
+    
+    buttons.forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    projects.forEach(project => {
+        if (category === 'all') {
+            project.style.display = 'block';
+        } else {
+            project.style.display = project.dataset.category.includes(category) ? 'block' : 'none';
+        }
+    });
+}
+</script>
+{% endblock %}
